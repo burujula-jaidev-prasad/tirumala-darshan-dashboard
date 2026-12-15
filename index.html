@@ -373,6 +373,11 @@ dialog#photo-modal::backdrop { background: rgba(10, 13, 22, .76); backdrop-filte
 @keyframes tq-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes tq-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0); } 50% { box-shadow: 0 0 0 6px rgba(192, 57, 43, .14); } }
 @media print { .tq .hero { min-height: 200px; } .tq > section, .tq .outlook { animation: none !important; } }
+/* six KPI cards as 3 + 3 instead of 5 + 1 */
+.tq #kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { .tq #kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* outlook card: room for the two new boxes */
+.tq .outlook { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
 </style>
 
 <div class="tq">
@@ -463,11 +468,14 @@ dialog#photo-modal::backdrop { background: rgba(10, 13, 22, .76); backdrop-filte
     <div>
       <h2>Tomorrow's outlook</h2>
       <p class="sub">Morning of <span data-draw="outlook" data-source="outlook" data-field="for_morning" data-row="0">—</span>, from today's bulletin</p>
-      <span class="outlook-badge"><span class="outlook-dot"></span>High-wait advisory</span>
+      <span class="outlook-badge"><span class="outlook-dot"></span>RED alert · high-wait advisory</span>
+      <p class="note" style="margin-top:8px">Alert levels: Green under 50% · Amber 50–70% · Red 70% and above</p>
     </div>
     <div><div class="gauge" data-draw="gauge" data-source="outlook"></div><span class="big"><span data-draw="outlook" data-source="outlook" data-field="prob_18h_pct" data-row="0" class="dash-skeleton">—</span>%</span><p class="note">chance the free-darshan wait is 18 h or more</p></div>
     <div><span class="big"><span data-draw="outlook" data-source="outlook" data-field="expected_wait_h" data-row="0" class="dash-skeleton">—</span> h</span><p class="note">expected wait (model)</p></div>
     <div><span class="big"><span data-draw="outlook" data-source="outlook" data-field="wait_this_morning_h" data-row="0" class="dash-skeleton">—</span> h</span><p class="note">wait reported this morning, after <span data-draw="outlook" data-source="outlook" data-field="pilgrims_yesterday" data-row="0">—</span> darshans yesterday</p></div>
+    <div><span class="big">68,900</span><p class="note">pilgrims forecast for tomorrow (linear regression)</p></div>
+    <div><span class="big">3.94 lakh</span><p class="note">laddus to plan (5.29 per pilgrim + 8% buffer)</p></div>
   </section>
 
   <section class="card filters" id="filters">
@@ -1052,7 +1060,7 @@ dialog#photo-modal::backdrop { background: rgba(10, 13, 22, .76); backdrop-filte
   <div class="foot-card">
     <div>
       <p><b>Data:</b> Tirumala Tirupati Devasthanams daily bulletins, <a href="https://news.tirumala.org/category/darshan/" target="_blank" rel="noopener">news.tirumala.org</a>, to 14 Dec 2026 (archive to 12 Aug 2026 via the public GitHub project <a href="https://github.com/shravancreddy/TTDHistoricData" target="_blank" rel="noopener">shravancreddy/TTDHistoricData</a>; later bulletins read directly from TTD's site). Figures are as published by TTD; the queue-wait model and laddu plan are the authors' own analysis, not TTD's.</p>
-      <p class="note">A student project for academic use. Not affiliated with or endorsed by Tirumala Tirupati Devasthanams. Photos are hosted from Wikimedia Commons under the licences shown on each photo.</p>
+      <p class="note">A student project for academic use. Not affiliated with or endorsed by Tirumala Tirupati Devasthanams. Photos from Wikimedia Commons, used under the licences shown on each photo.</p>
     </div>
     <div>
       <p><b>Academic Team:</b> ABDM (MBA561L) CIA 4 · MBA Programme, School of Business and Management, CHRIST (Deemed to be University), Lavasa</p>
